@@ -9,10 +9,11 @@
   responsibility split is agreed after discussion. The learner chose separate
   loading and validation and confirmed both calculation arguments. The record
   type and loader stage is accepted after both corrections were verified.
-  The separate validator is now assigned with the explained `-> None` /
-  `ValueError` contract and four disclosed business rules.
+  The separate validator and filtering helper are accepted after the revised
+  implementation passed the disclosed checks. Zero duration is rejected,
+  validation uses only the complete list, and errors identify affected IDs.
   M02's own `.venv` interpreter is available and was used for these checks.
-  Validation implementation/tests and M02 readiness remain pending.
+  Learner-written automated tests and M02 readiness remain pending.
 - M01 baseline: completed on 2026-11-08 after starting on 2026-11-07.
   Learner-supplied terminal output confirms
   Python 3.15.2 responds to both `py --version` and `py -V:3.15 --version`.
@@ -63,9 +64,11 @@
   Part 7's ratio setup remains mentor-supplied, with no independent numerical
   percentage answer claimed. Completion does not imply practical implementation
   mastery or readiness for main-project work.
-- Latest activity: the learner requested the next task with only small hints.
-  Both loader-stage corrections are verified. The mentor introduced the separate
-  validator task without an implementation. M00 and M01 remain complete.
+- Latest activity: the learner requested the next assignment after clarifying
+  that the earlier senior review should have stayed within existing code.
+  The validator remains accepted. The first learner-owned test task is assigned,
+  with pytest installation in M02 and four exception cases pending.
+  M00 and M01 remain complete.
 - The owner explicitly requested guided learning under the current plan.
 - Owner transition boundary satisfied on 2026-11-07: the learner explicitly
   said "Skończyliśmy M00. Przejdźmy do M01." He reaffirmed that the agent is
@@ -85,7 +88,8 @@
 - Shared command reference: [COMMANDS.md](COMMANDS.md).
 - M02 responsibility task: [m02-01-responsibilities-and-interfaces.md](exercises/tasks/m02-01-responsibilities-and-interfaces.md).
 - Completed M02 loader task: [m02-02-load-reservations.md](exercises/tasks/m02-02-load-reservations.md).
-- Active M02 task: [m02-03-validate-reservations.md](exercises/tasks/m02-03-validate-reservations.md).
+- Completed M02 validator task: [m02-03-validate-reservations.md](exercises/tasks/m02-03-validate-reservations.md).
+- Active M02 task: [m02-04-validation-tests.md](exercises/tasks/m02-04-validation-tests.md).
 - M02 responsibility plan: [DESIGN.md](exercises/workspaces/m02-reservations/DESIGN.md).
 - M02 starting script: [mixed_reservations.py](exercises/workspaces/m02-reservations/mixed_reservations.py).
 - M02 fictional input: [reservations.json](exercises/workspaces/m02-reservations/reservations.json).
@@ -785,13 +789,94 @@
   distinguishes a list-wide rule from individual-record rules. No validation
   body, test implementation, or learner code edit was supplied.
 
+- On 2026-11-15 the learner chose `dev.ipynb` for development and stated that
+  final code will be saved in `mixed_reservations.py`. He reported that the
+  notebook environment picker listed M01 and the global Python, with M02 absent.
+  Read-only checks confirmed M02's Python 3.15.2 environment and executable,
+  isolated system-site-package configuration, and absence of `ipykernel` in
+  M02. Only notebook metadata was inspected. Its saved metadata had no
+  `kernelspec`. VS Code logs identified the repository as the workspace and
+  M01's interpreter as selected for the notebook. Installed Python Environments
+  1.42.0 defaults and its active discovery configuration searched `.venv` and
+  `*/.venv` relative to the repository, leaving the deeper exercise environments
+  outside those configured scan locations. M01 was already known to the editor.
+  Current official documentation also describes Jupyter's older discovery API
+  and environment lists that can differ from Python Environments. The notebook
+  picker is documented to list environments even without ipykernel, so package
+  absence is a separate execution requirement. The mentor introduced explicit
+  interpreter-path selection, learner-owned ipykernel installation in M02,
+  kernel selection, and a `sys.executable` notebook check. Installation, selected
+  M02 kernel, and cell execution await learner evidence. The development cells
+  and validator attempt were not assessed during this setup diagnosis.
+
+- The learner reported notebook execution working in earlier chat and later
+  explicitly submitted both functions in `mixed_reservations.py`, asking to
+  ignore `dev.ipynb`. This review read only the Python source, supplied JSON,
+  and task/instruction records. Checks through M02's interpreter with `-B`
+  covered nine validation scenarios. The valid export and empty list returned
+  `None`. Cross-room duplicate IDs, wrong units in room A, unit-case mismatch,
+  a negative room-A duration, and empty/whitespace-only room labels raised
+  `ValueError`. A room-A duration of zero incorrectly returned `None` because
+  the condition is `< 0`. All checked inputs were preserved and validation
+  printed nothing. Every check uses the full `reservations` list, so the
+  existing helper call does not limit validation to the selected room.
+  Its `reservations_filtered` result is unused, and `requested_room` therefore
+  adds an unnecessary validator dependency relative to the assigned interface.
+  Current error messages identify rules generically but omit the affected
+  reservation where applicable; the blank-label message incorrectly says null.
+  The filter's explicit-room checks passed for A, B, absent C, lowercase b,
+  and empty input, preserving inputs. The comprehension follows the reference
+  discussed in chat. Both functions capture global `requested_room` as their
+  default at definition time. After setting the module variable to A, an
+  omitted-room filter call still selected B, confirming the default's behavior.
+  Import performed no Path.read_text call. Source bytes stayed unchanged.
+  These are mentor verification checks, with learner-owned automated tests
+  still a later step. The validator remains under review.
+
+- The learner submitted a revised validator after asking for a focused hint
+  about identifying duplicate IDs. The mentor had explained list `count` with
+  a separate small example; the learner's submitted implementation instead
+  keeps `seen_ids` and raises at the first repeated identifier. It also rejects
+  zero durations, removes the unused filtered list and selected-room argument
+  from validation, makes the helper's room argument explicit, and identifies
+  affected reservation IDs in messages. Ten mentor checks through M02's
+  interpreter with `-B` passed: valid and empty inputs, cross-room duplicate
+  ID, wrong unit, unit-case mismatch, negative/zero duration, empty/whitespace
+  labels, and an ID occurring three times. Invalid cases raised `ValueError`
+  containing the affected ID; successful calls returned `None`. All checked
+  validation inputs were preserved and the function printed nothing. Filtering
+  passed for A/B, absent C, lowercase b, and empty input. Import made no
+  Path.read_text call. Original source and JSON bytes were preserved by checks.
+  The actual sample JSON now has two records with ID 102. Direct script
+  execution printed `Reservation 102 is not unique.` and skipped data output.
+  The learner's new main-level `try/except` catches the error and currently
+  exits with status 0. Script exit-status policy remains for orchestration;
+  the validator's exception contract is met. The implementation stage under
+  [m02-03-validate-reservations.md](exercises/tasks/m02-03-validate-reservations.md)
+  is accepted. These checks establish mentor verification; learner-authored
+  automated tests remain the next learning step.
+
+- The learner clarified that his senior-review question concerned existing
+  code and then requested the next task. A read-only check through M02's
+  interpreter found pytest absent. M01 requirements pin pytest 9.2.0, so the
+  mentor introduced learner-owned installation of that version into M02,
+  version inspection, and an explicit-file test command. Official pytest
+  exception-assertion documentation was consulted. The task explains
+  `pytest.raises` using a separate invalid-integer-conversion example and
+  identifies these direct, in-memory validator checks as unit tests. The learner
+  is assigned four self-prepared exception tests: cross-room duplicate ID,
+  wrong unit, negative duration, and the previously fixed zero-duration boundary.
+  The mentor created the prompt and command reference, with installation,
+  reservation test data/bodies, and execution pending learner work.
+
 ## Next Action
 
-Wait for the learner's validator attempt in
-[mixed_reservations.py](exercises/workspaces/m02-reservations/mixed_reservations.py)
-under [m02-03-validate-reservations.md](exercises/tasks/m02-03-validate-reservations.md).
-Review the disclosed four rules, successful `None` return, `ValueError` failures,
-valid empty input, unchanged records, and call after loading/before printing.
+Support pytest setup in M02 and wait for the learner's `test_validation.py`
+under [m02-04-validation-tests.md](exercises/tasks/m02-04-validation-tests.md).
+Review four isolated invalid-input cases and `pytest.raises(ValueError)` use,
+annotated test functions, and the actual collection/pass summary. Discuss the
+learner's inputs and expected behavior. Continue test-level/readiness work after
+review, including later positive and integration cases required by M02.
 Keep guidance to focused hints until a direct solution/explanation is requested.
 Discuss the attempt before assigning automated tests or later functions.
 The loader and its two corrections are accepted; repeat checks only for new
@@ -807,8 +892,7 @@ M00/M01 are complete; do not repeat their Git/file-selection, interpreter,
 configuration, reproduction, or arithmetic checks. Preserve the earlier limits
 on independent expected-value reasoning and reference-code authorship.
 Keep M01 `.venv`, `.venv-repro`, source/tests, and the ignored notebook intact.
-No cleanup, staging, commit, third-party package installation, or external call
-is assigned.
+The active package setup is learner-owned pytest 9.2.0 installation in M02.
 Use [COMMANDS.md](COMMANDS.md) for reusable commands and distinguish their working
 directories. Conversation remains Polish; saved materials remain English.
 Main-project work starts only after demonstrated M02 readiness under

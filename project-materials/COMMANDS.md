@@ -136,6 +136,8 @@ interpreter is `.venv\Scripts\python.exe`, and its installed packages are
 isolated from the M01 environments. Run the creation command once for this
 workspace. The current loader uses Python's standard library. Package setup
 for the later automated tests will be introduced at that step.
+Notebook development uses the additional setup under
+[COMMANDS.md](COMMANDS.md#use-the-m02-environment-for-notebooks).
 
 The same Python version can underpin several separate virtual environments.
 Each environment provides its own interpreter entry point and package directory.
@@ -250,6 +252,55 @@ interpreter mismatch before installing anything. Record the observed pytest
 version before preparing the exercise dependency file; a version display alone
 does not establish a reproducible setup or passed tests.
 
+### Use The M02 Environment For Notebooks
+
+Run the following command in PowerShell or CMD from
+`project-materials/exercises/workspaces/m02-reservations/`, with M02's `.venv`
+already created.
+
+```console
+.\.venv\Scripts\python.exe -m pip install ipykernel
+```
+
+Installs notebook-kernel support and its dependencies into M02's environment.
+The command may download packages. A kernel is the process that executes a
+notebook's cells, and `ipykernel` provides Python's kernel implementation.
+
+In Visual Studio Code, open the Command Palette with `Ctrl+Shift+P`, run
+`Python: Select Interpreter`, and choose `Enter interpreter path...` followed
+by `Find...`. Select the following existing executable.
+
+```text
+C:\Users\jaros\OneDrive\_Tech\_git_repos\eu-bicycle-trade\project-materials\exercises\workspaces\m02-reservations\.venv\Scripts\python.exe
+```
+
+Return to `dev.ipynb`, open `Select Kernel`, then `Select Another Kernel...`
+if shown, and choose `Python Environments` and the M02 environment. Check its
+path because both exercise environments can display the same `.venv` name and
+Python version. If the list has not updated after explicitly selecting the
+interpreter, run `Developer: Reload Window` and reopen the kernel picker.
+
+Run the following cell to verify which interpreter executes the notebook.
+
+```python
+import sys
+print(sys.executable)
+```
+
+The displayed path should end in `m02-reservations\.venv\Scripts\python.exe`.
+Kernel selection and successful cell execution are verified by this output.
+
+The notebook kernel picker and Python Environments extension can expose
+different environment lists because Jupyter uses the older Python discovery
+API. The notebook stores its selected kernel independently of its directory.
+VS Code's kernel picker lists detected Python environments regardless of
+whether `ipykernel` is installed. These facts distinguish environment discovery
+from readiness to execute notebook cells.
+
+Kernel discovery and execution requirements follow Microsoft's documentation.
+[VS Code kernel management](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management),
+[VS Code environment limitations](https://code.visualstudio.com/docs/python/environments).
+
 ### Record And Reinstall Exercise Dependencies
 
 For this small exercise, copy the actual `python -m pip freeze` output into
@@ -295,6 +346,37 @@ Sources: [Running pip](https://pip.pypa.io/en/stable/user_guide/#running-pip),
 [Installing pytest](https://docs.pytest.org/en/stable/getting-started.html#install-pytest).
 Dependency references: [pip freeze](https://pip.pypa.io/en/stable/cli/pip_freeze/),
 [Repeatable installations](https://pip.pypa.io/en/stable/topics/repeatable-installs/).
+
+### Run The M02 Validation Tests
+
+Run the following commands separately in PowerShell or CMD from
+`project-materials/exercises/workspaces/m02-reservations/`.
+Use M02's existing `.venv`.
+
+```console
+.\.venv\Scripts\python.exe -m pip install pytest==9.2.0
+```
+
+Installs the pytest version used in M01 into M02, including its dependencies.
+This changes the selected environment and may download packages.
+
+```console
+.\.venv\Scripts\python.exe -m pytest --version
+```
+
+Inspect runner startup and expect `pytest 9.2.0`.
+
+After creating `test_validation.py` under
+[m02-04-validation-tests.md](exercises/tasks/m02-04-validation-tests.md), run the
+following command.
+
+```console
+.\.venv\Scripts\python.exe -m pytest -q test_validation.py
+```
+
+The named file restricts test discovery, and `-q` selects compact output.
+The first M02 testing task expects four collected and passing tests. The runner
+may create Python/pytest caches. Exception assertions are explained in the task.
 
 ### Run The Reservation Tests
 
