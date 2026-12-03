@@ -6,9 +6,9 @@ Updated: 2026-12-03 (Europe/Warsaw).
 
 - Phase: independent exercises. Active unit: M02 — Engineering Concepts And
   Readiness, started 2026-11-13.
-- Status: restore a local environment on the new computer, then resume the
-  pending validator-test task. M02 readiness is not established; M03/main-project
-  work has not started.
+- Status: m02-04 validator tests accepted, 2026-12-03; m02-05 calculation
+  task assigned, implementation pending. Full local environment recovery remains unverified. M02
+  readiness is not established; M03/main-project work has not started.
 
 | Unit | Status | Retained acceptance evidence |
 | --- | --- | --- |
@@ -27,6 +27,9 @@ Owner choices affecting continuation:
 - Transfer work through Git and recreate environments locally on each computer.
   Existing OneDrive-synced environments are still used on the earlier computer;
   leave them intact.
+- Assess reasoning already demonstrated in learner-written code; request further
+  explanation only for a specific unresolved gap, rather than a restatement of
+  correctly implemented task cases.
 
 ## Active Work And Evidence
 
@@ -48,11 +51,22 @@ Workspace: `project-materials/exercises/workspaces/m02-reservations/`.
   rejects duplicate IDs, wrong units, nonpositive durations, and blank labels;
   errors identify affected IDs. Inputs were preserved. These checks are not
   learner-written automated-test evidence.
-- Pending: learner-owned `test_validation.py` under
-  [m02-04-validation-tests.md](exercises/tasks/m02-04-validation-tests.md), with
-  four isolated exception cases: cross-room duplicate ID, wrong unit, negative
-  duration, and zero duration. The file is not present yet.
-- Later M02 work remains: calculation, configuration/orchestration, further
+- Learner-created [test_validation.py](exercises/workspaces/m02-reservations/test_validation.py)
+  contains four isolated cases: cross-room duplicate ID, wrong unit, negative
+  duration, and zero duration. Mentor review on 2026-12-03 accepted isolated
+  in-memory inputs, imports, `-> None` annotations, and direct validator calls
+  inside `pytest.raises(ValueError)`. The learner corrected exception assertions
+  after a mentor example and import explanation. Mentor ran the task's pytest
+  command from M02 using its `.venv`: `4 passed in 0.02s` (exit 0). This is a
+  mentor execution, not a learner-reported run or full environment reproduction.
+  [m02-04-validation-tests.md](exercises/tasks/m02-04-validation-tests.md)
+  is accepted: the learner's isolated datasets and exception assertions
+  demonstrate the required case selection and expected failure behavior.
+  No additional verbal restatement is required for these demonstrated cases.
+- Active task: [m02-05-total-minutes-for-room.md](exercises/tasks/m02-05-total-minutes-for-room.md).
+  Mentor prepared the calculation interface and three test scenarios; learner
+  implementation, chosen inputs/manual expectations, and execution are pending.
+- Later M02 work remains: configuration/orchestration, further
   positive/integration checks, and learner reasoning or an independently tested
   change before readiness acceptance.
 - Environment recovery is documented independently in M02's
@@ -60,8 +74,9 @@ Workspace: `project-materials/exercises/workspaces/m02-reservations/`.
   [requirements-dev.txt](exercises/workspaces/m02-reservations/requirements-dev.txt).
   M02's notebook pins and pip 26.2.2 came from synced package-directory metadata;
   pytest 9.2.0 and its dependencies use accepted M01 pins.
-  A fresh M02 installation, dependency compatibility, pytest execution, and
-  notebook/kernel execution on this computer remain unverified.
+  A fresh M02 installation, dependency compatibility, and notebook/kernel
+  execution on this computer remain unverified. M02 `.venv` pytest execution
+  is now verified for the four validation tests above.
 - Latest runtime check, 2026-12-03: mentor used local Python 3.15.2 independently
   of synced venvs. M01 printed `50`; M02 printed four valid records with IDs
   101–104 from [reservations.json](exercises/workspaces/m02-reservations/reservations.json).
@@ -70,10 +85,10 @@ Workspace: `project-materials/exercises/workspaces/m02-reservations/`.
 
 ## Next Action
 
-1. Guide the learner through M02's local environment creation in a fresh clone
-   using its SETUP and own requirements. Review interpreter/pip paths, installed
-   versions, `pip check`, current script output, and notebook kernel selection
-   when used. Recreating environments does not reset M01 acceptance.
-2. Resume the assigned validator-test task. Review the saved four tests, isolated
-   learner-chosen data, `pytest.raises(ValueError)`, return annotations, actual
-   collection/pass output, and the learner's expected-behavior explanation.
+1. Learner implements `total_minutes_for_room` and three calculation tests under
+   m02-05, then submits saved code and the combined validation/calculation test
+   summary. Review behavior, independent expected values, and preserved inputs.
+2. Close the pending local-environment verification using M02's SETUP and own
+   requirements: interpreter/pip paths, versions, `pip check`, script output,
+   and notebook kernel selection when used. Recreating environments does not
+   reset M01 acceptance.

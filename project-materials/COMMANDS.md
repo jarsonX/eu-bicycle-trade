@@ -429,6 +429,23 @@ The named file restricts test discovery, and `-q` selects compact output.
 The first M02 testing task expects four collected and passing tests. The runner
 may create Python/pytest caches. Exception assertions are explained in the task.
 
+### Run The M02 Validation And Calculation Tests
+
+**Where:** `project-materials/exercises/workspaces/m02-reservations/`,
+in Windows PowerShell or CMD, using M02's existing `.venv`.
+**Prerequisite:** create `test_calculation.py` and implement the calculation under
+[m02-05-total-minutes-for-room.md](exercises/tasks/m02-05-total-minutes-for-room.md).
+
+```console
+.\.venv\Scripts\python.exe -m pytest -q test_validation.py test_calculation.py
+```
+
+Runs both named test files with compact output. With the four existing
+validation tests and three assigned calculation tests, expect `7 passed`;
+additional tests can increase the count. The command may write local caches.
+A missing file or collection error is a failure to resolve, not a passed check.
+The calculation test file is to be created during the task.
+
 ### Run The Reservation Tests
 
 **Where:** `project-materials/exercises/workspaces/m01-reservations/`.

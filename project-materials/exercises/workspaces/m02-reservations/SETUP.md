@@ -189,15 +189,30 @@ rule, the script prints the caught `ValueError` message instead. Its current
 error-handling code can exit with status 0 even after printing a validation
 failure; inspect the output as well as the process exit status.
 
-### Run Validation Tests When Available
+### Run Validation Tests
 
-The current workspace does not ship `test_validation.py`. pytest startup under
-Verify Installation checks tool availability, not passing exercise tests. Once
-that file has been created, run:
+[test_validation.py](test_validation.py) contains four validator exception tests.
+Run:
 
 ```console
 .\.venv\Scripts\python.exe -m pytest -q test_validation.py
 ```
 
-Inspect the collected cases and pass/fail summary. Do not interpret a missing
-test file or zero collected tests as successful verification of the validator.
+Expect four collected and passing tests. Pytest startup under Verify Installation
+checks tool availability, not passing exercise tests. Do not interpret zero
+collected tests as successful verification of the validator.
+
+### Run Validation And Calculation Tests When Available
+
+Create `test_calculation.py` and implement the calculation following
+[m02-05-total-minutes-for-room.md](../../tasks/m02-05-total-minutes-for-room.md).
+The calculation tests are not supplied with the task. Once created, run:
+
+```console
+.\.venv\Scripts\python.exe -m pytest -q test_validation.py test_calculation.py
+```
+
+Expect `7 passed` with the four validation tests and three assigned calculation
+tests; additional tests may increase the count. These commands may create local
+Python/pytest caches. Actual verification evidence is recorded in
+[PROGRESS.md](../../../PROGRESS.md).
