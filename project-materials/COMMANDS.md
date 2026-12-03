@@ -11,6 +11,10 @@ is `project-materials/exercises/workspaces/m02-reservations/`; it uses its own
 working directories under `project-materials/exercises/workspaces/m01-reservations/`.
 Python and Git commands below work in Windows PowerShell and Command Prompt
 (CMD). Navigation commands are labelled by shell. Run each command separately.
+For resuming work after a fresh clone, use the complete workspace-local
+[SETUP.md](exercises/workspaces/m01-reservations/SETUP.md) for M01 or
+[SETUP.md](exercises/workspaces/m02-reservations/SETUP.md) for M02. Each includes
+all prerequisites and setup steps; this file remains the shared command reference.
 
 ## Table Of Contents
 
@@ -22,6 +26,32 @@ Python and Git commands below work in Windows PowerShell and Command Prompt
 - [Git Staging](#git-staging)
 
 ## Python Interpreter
+
+### Install The Workspace Python Runtime
+
+**Where:** any directory, in Windows PowerShell or CMD.
+**Prerequisite:** Python Install Manager. If absent, download it from
+[Python downloads](https://www.python.org/downloads/), run its installer, select
+**Install**, and open a new terminal.
+
+```console
+pymanager install 3.15.2
+```
+
+Downloads and installs the runtime used by both current workspaces. It can be
+shared as the base installation for their separate local environments. When
+Python 3.15.2 is already installed, only run the following version check:
+
+```console
+pymanager exec -V:3.15.2 --version
+```
+
+Expect `Python 3.15.2`. The exact selector avoids relying on the terminal's
+default Python. `pymanager` selects Python Install Manager explicitly because
+`py` may refer to the older Python Launcher. Installation may access the internet;
+the version check uses the installed runtime.
+
+Source: [Python on Windows](https://docs.python.org/3/using/windows.html).
 
 ### Find The Interpreter Actually Running
 
@@ -87,10 +117,11 @@ in PowerShell or CMD. **Prerequisite:** the M02 `.venv` created under
 ```
 
 The executable and script belong to the M02 workspace. The explicit executable
-path works without activation. The supplied example reads its adjacent
-`reservations.json` and prints the room-B booked total in minutes. This command
-executes the current working script. Automated test commands will be introduced
-with the testing step.
+path works without activation. The current script reads its adjacent
+`reservations.json`, validates the complete list, and prints its four records
+for the supplied valid input. It does not yet print a room total. Invalid data
+causes the caught validation-error message to be printed; the current handler
+can still exit with status 0. Automated tests are described separately below.
 
 ## Virtual Environments
 
@@ -98,10 +129,10 @@ with the testing step.
 not the repository root. This is the earlier M01 setup reference, not a step
 to repeat for M02.
 
-Create the exercise environment using Python 3.15:
+Create the exercise environment using the installed Python 3.15.2:
 
 ```console
-py -V:3.15 -m venv .venv
+pymanager exec -V:3.15.2 -m venv .venv
 ```
 
 `-m` runs a module as a program; `venv` is Python's built-in environment-creation
@@ -124,20 +155,32 @@ Source: [Python virtual environments](https://docs.python.org/3.15/library/venv.
 ### Create The M02 Environment
 
 **Where:** `project-materials/exercises/workspaces/m02-reservations/`,
-in PowerShell or CMD. **Prerequisite:** Python 3.15 is already available and
+in PowerShell or CMD. **Prerequisite:** Python 3.15.2 is already available and
 the target `.venv` directory has not yet been created.
 
 ```console
-py -V:3.15 -m venv .venv
+pymanager exec -V:3.15.2 -m venv .venv
 ```
 
-Creates an exercise-local environment using the installed Python 3.15. Its
+Creates an exercise-local environment using the installed Python 3.15.2. Its
 interpreter is `.venv\Scripts\python.exe`, and its installed packages are
 isolated from the M01 environments. Run the creation command once for this
-workspace. The current loader uses Python's standard library. Package setup
-for the later automated tests will be introduced at that step.
-Notebook development uses the additional setup under
-[COMMANDS.md](COMMANDS.md#use-the-m02-environment-for-notebooks).
+workspace. The current script uses Python's standard library. To restore all
+development tools, run these commands from the same directory:
+
+```console
+.\.venv\Scripts\python.exe -m pip install pip==26.2.2
+```
+
+```console
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+These commands may download packages and change only M02's environment. Its own
+[requirements-dev.txt](exercises/workspaces/m02-reservations/requirements-dev.txt)
+pins pytest, notebook support, and indirect dependencies. M01 records pip 26.3;
+M02 records pip 26.2.2. Full installation checks and editor/kernel selection are
+included in M02's [SETUP.md](exercises/workspaces/m02-reservations/SETUP.md).
 
 The same Python version can underpin several separate virtual environments.
 Each environment provides its own interpreter entry point and package directory.
@@ -151,7 +194,7 @@ in PowerShell or CMD. **Prerequisite:** `.venv-repro` does not already exist.
 Keep the original `.venv`; run each command separately.
 
 ```console
-py -V:3.15 -m venv .venv-repro
+pymanager exec -V:3.15.2 -m venv .venv-repro
 ```
 
 Creates a second environment with isolated installed packages. Its name is a
@@ -236,6 +279,7 @@ notebook tooling even though its dependencies are included in the inventory.
 | Command | Purpose And Effect |
 | --- | --- |
 | `python -m pip --version` | Displays the pip version, its installation path, and Python version. Check that the path is inside the exercise environment before installing packages. |
+| `python -m pip check` | Checks installed dependency compatibility. Expect `No broken requirements found.` This does not execute exercise tests. |
 | `python -m pip install pytest` | Downloads and installs pytest and its required dependencies into that interpreter's environment. This changes the environment and may contact the package index. |
 | `python -m pytest --version` | Starts pytest through the selected interpreter and prints its version; does not run the exercise's tests. |
 | `python -m pip freeze` | Prints installed package versions in requirements format, including installed dependencies. Changes no files. |
@@ -259,19 +303,22 @@ Run the following command in PowerShell or CMD from
 already created.
 
 ```console
-.\.venv\Scripts\python.exe -m pip install ipykernel
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-Installs notebook-kernel support and its dependencies into M02's environment.
-The command may download packages. A kernel is the process that executes a
-notebook's cells, and `ipykernel` provides Python's kernel implementation.
+Installs M02's pinned development packages, including ipykernel 7.4.0 and its
+dependencies, into M02's environment. Skip installation if the complete M02
+setup above has already succeeded. The command may download packages. A kernel
+is the process that executes a notebook's cells, and `ipykernel` provides Python's
+kernel implementation.
 
 In Visual Studio Code, open the Command Palette with `Ctrl+Shift+P`, run
 `Python: Select Interpreter`, and choose `Enter interpreter path...` followed
-by `Find...`. Select the following existing executable.
+by `Find...`. Select the following existing executable relative to the root of
+your local clone.
 
 ```text
-C:\Users\jaros\OneDrive\_Tech\_git_repos\eu-bicycle-trade\project-materials\exercises\workspaces\m02-reservations\.venv\Scripts\python.exe
+project-materials\exercises\workspaces\m02-reservations\.venv\Scripts\python.exe
 ```
 
 Return to `dev.ipynb`, open `Select Kernel`, then `Select Another Kernel...`
@@ -338,6 +385,8 @@ interpreter directly. **Where:** the exercise directory, in PowerShell or CMD.
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
+These pip 26.3 commands describe M01. For M02, use its own recorded pip version
+and requirements under [Create The M02 Environment](#create-the-m02-environment).
 The explicit-path prefix can also be used with the `--version` and `-c`
 diagnostics above. The exercise-specific sequence is documented in
 [SETUP.md](exercises/workspaces/m01-reservations/SETUP.md).
@@ -352,6 +401,8 @@ Dependency references: [pip freeze](https://pip.pypa.io/en/stable/cli/pip_freeze
 Run the following commands separately in PowerShell or CMD from
 `project-materials/exercises/workspaces/m02-reservations/`.
 Use M02's existing `.venv`.
+If the full M02 requirements installation has already succeeded, skip the
+following installation command and inspect the runner version directly.
 
 ```console
 .\.venv\Scripts\python.exe -m pip install pytest==9.2.0

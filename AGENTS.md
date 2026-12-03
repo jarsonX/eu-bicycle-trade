@@ -58,6 +58,24 @@ Authoring or reviewing them does not start teaching.
   prerequisites, commands, working directories, and expected behavior. Keep
   learning authorship, progress, and completed/pending verification evidence in
   [PROGRESS.md](project-materials/PROGRESS.md).
+- Every new workspace in this repository must ship its own version-controlled
+  `SETUP.md` and `requirements-dev.txt` when the workspace is created. Keep both
+  current when its dependencies or execution steps change. Each pair must independently
+  support resuming that workspace after a fresh Git clone on another computer:
+  state the supported OS/shell, how to obtain the Python installer/manager and
+  install/select the exact Python version, create a local `.venv`, install the
+  recorded pip version and pinned runtime/test/notebook dependencies, select the
+  editor interpreter and notebook kernel when applicable, and verify setup with
+  commands and expected results matching the files currently shipped. Record
+  Python/pip versions separately from package pins; include indirect dependencies
+  for the recorded environment. If no third-party packages are needed, retain
+  a requirements file explaining that. Do not depend on another workspace's
+  environment, requirements, or setup instructions. Repeat necessary steps in
+  each `SETUP.md`, even when they are shared with other workspaces or
+  [COMMANDS.md](project-materials/COMMANDS.md). Use paths relative to the clone,
+  keep generated environments out of Git, and distinguish existing verification
+  commands from tests that have not yet been created. Put actual verification
+  evidence and remaining gaps in [PROGRESS.md](project-materials/PROGRESS.md).
 - Maintain reusable learner-facing commands in the shared
   [COMMANDS.md](project-materials/COMMANDS.md), across all modules and exercises.
   Add commands as they are introduced, with purpose, shell, working directory,
@@ -114,6 +132,7 @@ reference sections. No outside agent/course policy is required.
 | Situation | Read |
 | --- | --- |
 | Teaching or continuing the module | [LEARNING.md](project-guidance/LEARNING.md#learning-record-and-resumption) — use the learning record/absence rules, then the active phase/unit and prerequisites |
+| Creating, updating, or compacting the learning record | [LEARNING.md](project-guidance/LEARNING.md#learning-record-and-resumption) — content, size limits, evidence retention, and update rules |
 | Project scenario, scope, source/data, calculations, interpretation | [PROJECT.md](project-guidance/PROJECT.md) — relevant sections |
 | Updating README | [MAINTENANCE.md](project-guidance/MAINTENANCE.md#project-readme) — Project README |
 | Adding content or updating license/reuse notices | [MAINTENANCE.md](project-guidance/MAINTENANCE.md#license-and-reuse) — License And Reuse |

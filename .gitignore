@@ -1,0 +1,9 @@
+# Local Python virtual environments at any depth.
+.venv/
+.venv-*/
+venv/
+venv-*/
+
+# Generated Python and pytest caches.
+__pycache__/
+.pytest_cache/

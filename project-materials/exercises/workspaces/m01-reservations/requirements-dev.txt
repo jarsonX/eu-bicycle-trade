@@ -1,3 +1,5 @@
+# Windows development environment: CPython 3.15.2, pip 26.3.
+# Includes pytest, notebook support, and their indirect dependencies.
 asttokens==3.0.2
 colorama==0.4.6
 comm==0.2.3

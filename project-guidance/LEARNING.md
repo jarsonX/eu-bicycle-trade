@@ -72,19 +72,50 @@ extensions without implementing them before owner approval.
 ## Learning Record And Resumption
 
 Create `project-materials/PROGRESS.md` when learning begins; do not ship it as
-instruction or pre-created evidence. Record current phase/unit/status, relevant
-context paths, delivered lecture coverage, exercise/readiness evidence, learner
-demonstrations, independent work versus assistance, language overrides,
-decisions/blockers, actual checks/results, and the exact next action.
+instruction or pre-created evidence. It is a compact resumption summary, not an
+append-only session log. This section owns its content and maintenance rules.
 
-Resume from verified evidence and the active section, without replaying completed
-phases. If the record is absent, reconstruct the verified state with the learner
-before choosing an activity; without evidence of completed preparation, begin
-with M00 and close gaps before project work. Replace current state while preserving
-useful evidence; never silently reset progress or create a parallel record.
+Keep the file within 120 physical lines and 1000 whitespace-separated words,
+including headings and tables. Use three H2 sections:
+
+- **Current State:** update date, active phase/unit/status, a compact completed-unit
+  table, and only owner decisions or language overrides affecting future work.
+- **Active Work And Evidence:** accepted work and pending acceptance gaps for the
+  active unit; link only the files needed to resume it. For decisive checks,
+  retain who performed/reported them, the checked scope or environment, outcome,
+  and material limits. Distinguish learner demonstrations, assisted work, and
+  mentor-only checks; label historical results rather than implying a current run.
+- **Next Action:** one immediate executable step and its expected evidence, then
+  the learning task to resume if setup or another blocker currently comes first.
+
+Update only when the learning state, decision, blocker, or decisive evidence
+changes. Edit or replace existing entries instead of appending a narrative of
+the turn. On unit completion, collapse it into one table row with the acceptance
+basis and a link to existing detailed evidence when available. Preserve relevant
+assistance and unresolved limits in that summary; do not imply independent work
+or acceptance that was never established.
+
+Before saving, remove resolved diagnostics, superseded next steps, transcript
+retellings, repeated policy, command/output dumps, routine maintenance checks,
+and catalogs of every lecture or task. Commands belong in
+[COMMANDS.md](../project-materials/COMMANDS.md) and the workspace's `SETUP.md`;
+detailed learner assessments belong in exercise feedback.
+Link existing detail rather than copying it. Do not create archives or parallel
+progress logs merely to move the same bulk elsewhere. If the file exceeds its
+limits, condense completed-unit history and duplicated context first; retain
+the active blocker, acceptance gaps, and actionable next step. Compaction itself
+does not need a new history entry.
+
+Resume from the current summary and active unit, opening linked detail only as
+needed. Do not replay completed phases or treat setup on a new computer as
+revoking prior learning acceptance. If the record is absent, reconstruct the
+verified state with the learner before choosing an activity; without evidence
+of completed preparation, begin with M00 and close gaps before project work.
+Never silently reset progress. Compaction must preserve the information needed
+to select the phase, resume the task, and assess remaining acceptance.
 For records from older packs, map units by topic: former M04 engineering exercises
 → M02, M02 source audit → M03, and M03 EDA → M04; all other IDs are unchanged.
-Update record references without discarding evidence or repeating completed work.
+Update references while preserving milestone evidence and completed work.
 Prepared documents, generated artifacts, and agent execution alone prove neither
 delivery nor learning.
 
