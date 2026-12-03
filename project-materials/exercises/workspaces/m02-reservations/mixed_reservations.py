@@ -67,13 +67,13 @@ def validate_reservations(
     for reservation in reservations:
 
         if reservation["duration_unit"] != "minutes":
-            raise ValueError(f"Duration unit should be equal to minutes. Please check reservation_id {reservation["reservation_id"]}.")
+            raise ValueError(f"Duration unit should be equal to minutes. Please check reservation_id {reservation['reservation_id']}.")
 
         if reservation["duration"] <= 0:
-            raise ValueError(f"Duration should be higher than 0. Please check reservation_id {reservation["reservation_id"]}.")
+            raise ValueError(f"Duration should be higher than 0. Please check reservation_id {reservation['reservation_id']}.")
         
         if not reservation["room"].strip():
-            raise ValueError(f"Room label needs to clearly identify a room. Please check reservation_id {reservation["reservation_id"]}.")
+            raise ValueError(f"Room label needs to clearly identify a room. Please check reservation_id {reservation['reservation_id']}.")
     
 # ----------------------------------------------------------------
 # Output
