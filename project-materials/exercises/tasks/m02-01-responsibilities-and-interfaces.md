@@ -77,11 +77,18 @@ These supplied operations are scaffolding, not syntax you must invent:
   uniqueness, positivity, or the required unit.
 
 The script uses only Python's standard library. M02 uses an exercise-local
-`.venv`; setup and execution are documented in
-[COMMANDS.md](../../COMMANDS.md#create-the-m02-environment).
-Running the supplied starter is optional for this reading/planning step; the
-execution command and its working directory are in
-[COMMANDS.md](../../COMMANDS.md#run-the-m02-starting-script).
+`.venv`; environment setup is documented in
+[SETUP.md](../workspaces/m02-reservations/SETUP.md).
+Running the supplied starter is optional for this reading/planning step.
+From `project-materials/exercises/workspaces/m02-reservations/` in PowerShell
+or CMD, use:
+
+```console
+.\.venv\Scripts\python.exe mixed_reservations.py
+```
+
+Generic script-command syntax is explained in
+[COMMANDS.md](../../COMMANDS.md#scripts-and-modules).
 
 ## Current Task
 

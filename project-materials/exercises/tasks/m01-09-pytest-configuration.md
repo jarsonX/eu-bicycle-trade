@@ -76,7 +76,7 @@ No new tests, dependencies, source refactor, or root-level configuration are
 required. Keep the existing environment and test cases.
 
 The shared command reference is
-[COMMANDS.md](../../COMMANDS.md#run-tests-with-exercise-configuration).
+[COMMANDS.md](../../COMMANDS.md#test-discovery-and-configuration).
 
 ## Completion Criterion
 

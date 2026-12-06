@@ -66,8 +66,9 @@ produces an empty list. An empty or malformed text file produces a parsing
 failure. Preserve these distinct outcomes.
 
 Use M02's exercise-local `.venv` and standard-library imports. Environment
-creation and the script command are documented in
-[COMMANDS.md](../../COMMANDS.md#create-the-m02-environment).
+setup is documented in [SETUP.md](../workspaces/m02-reservations/SETUP.md);
+the script command is in
+[m02-01-responsibilities-and-interfaces.md](m02-01-responsibilities-and-interfaces.md#reading-the-file-operations).
 Submit the saved file for review. Automated test implementation follows after
 the relevant functions and test syntax have been discussed.
 

@@ -2,7 +2,7 @@
 
 Prerequisites: the reviewed exercise code/tests, accepted pytest configuration,
 and Git review under [m01-10-git-review.md](m01-10-git-review.md).
-Operational setup and usage are documented in
+Environment setup is documented in
 [SETUP.md](../workspaces/m01-reservations/SETUP.md).
 
 ## Purpose And Boundaries
@@ -68,8 +68,8 @@ environment. If output is unexpected, retain it for diagnosis.
 
 Send the creation result and the three inspection outputs; explicitly report
 an empty freeze result. Stop here for review before installing dependencies.
-The shared commands are in
-[COMMANDS.md](../../COMMANDS.md#create-and-inspect-a-reproduction-environment).
+Generic environment command syntax is in
+[COMMANDS.md](../../COMMANDS.md#virtual-environments).
 
 ## Stage 2 — Install And Verify
 

@@ -54,33 +54,48 @@ Authoring or reviewing them does not start teaching.
   when its exercise starts; use stable exercise IDs in filenames/directory names.
   Study notes and progress also belong in materials; create them only when needed.
   Shipped directory placeholders are not learning evidence.
-- Write exercise setup/usage documents as standard project instructions:
-  prerequisites, commands, working directories, and expected behavior. Keep
-  learning authorship, progress, and completed/pending verification evidence in
+- Keep each workspace's `SETUP.md` a self-contained, reusable environment
+  setup guide, independent of the current exercise or learning stage. Limit it
+  to prerequisites, Python installation, local `.venv` creation, dependency
+  installation, editor/interpreter/kernel selection, and environment checks.
+  Exclude exercise script execution, exercise test runs and their expected results,
+  current implementation descriptions, task instructions, and next actions.
+  Concrete exercise commands belong in task documents; generic command syntax
+  belongs in [COMMANDS.md](project-materials/COMMANDS.md). Learning authorship,
+  progress, next actions, and completed/pending verification evidence belong in
   [PROGRESS.md](project-materials/PROGRESS.md).
 - Every new workspace in this repository must ship its own version-controlled
   `SETUP.md` and `requirements-dev.txt` when the workspace is created. Keep both
-  current when its dependencies or execution steps change. Each pair must independently
-  support resuming that workspace after a fresh Git clone on another computer:
+  current when its dependencies or environment setup steps change. Each pair
+  must independently support recreating that workspace's environment after a
+  fresh Git clone on another computer:
   state the supported OS/shell, how to obtain the Python installer/manager and
   install/select the exact Python version, create a local `.venv`, install the
   recorded pip version and pinned runtime/test/notebook dependencies, select the
   editor interpreter and notebook kernel when applicable, and verify setup with
-  commands and expected results matching the files currently shipped. Record
+  environment checks and expected results matching the recorded versions. Record
   Python/pip versions separately from package pins; include indirect dependencies
   for the recorded environment. If no third-party packages are needed, retain
   a requirements file explaining that. Do not depend on another workspace's
   environment, requirements, or setup instructions. Repeat necessary steps in
   each `SETUP.md`, even when they are shared with other workspaces or
   [COMMANDS.md](project-materials/COMMANDS.md). Use paths relative to the clone,
-  keep generated environments out of Git, and distinguish existing verification
-  commands from tests that have not yet been created. Put actual verification
+  keep generated environments out of Git. Put actual verification
   evidence and remaining gaps in [PROGRESS.md](project-materials/PROGRESS.md).
-- Maintain reusable learner-facing commands in the shared
-  [COMMANDS.md](project-materials/COMMANDS.md), across all modules and exercises.
-  Add commands as they are introduced, with purpose, shell, working directory,
-  and relevant effects or result interpretation. Do not create separate command
-  reference files per task or module; task documents may retain relevant steps.
+- Maintain [COMMANDS.md](project-materials/COMMANDS.md) as a concise, self-contained
+  command reference that can be copied into another repository without editing
+  project context. Organize reusable syntax by operation, with purpose, supported
+  shell, generic working-directory requirements, prerequisites, and relevant
+  effects or result interpretation. Use clearly labelled placeholders and neutral
+  example filenames. Exclude project-specific repository/workspace/task names,
+  paths, version pins, current implementation/output descriptions, expected test counts,
+  learning state, next actions, and links requiring other repository files.
+  Add or update generic entries as needed; deduplicate instead of appending a
+  history of introduced commands. Keep concrete exercise commands in task
+  documents, exact environment versions and installation steps in workspace
+  `SETUP.md` files, and learning evidence in
+  [PROGRESS.md](project-materials/PROGRESS.md). Do not create separate command
+  reference files per task or module.
 - Real data/snapshots, EDA, implementation, tests, reports, and operational docs
   belong in ordinary project directories even during learning. Their content and
   commit messages describe actual project work/evidence; invented client/role

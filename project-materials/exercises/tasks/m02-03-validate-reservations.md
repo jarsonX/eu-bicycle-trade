@@ -48,7 +48,8 @@ loader, and output belongs to the main-guard code.
 Under `if __name__ == "__main__"`, call the validator after `load_reservation`
 and before the current data print. Let validation errors interrupt that flow.
 Keep the supplied data file as the valid baseline. Use the existing execution
-command in [COMMANDS.md](../../COMMANDS.md#run-the-m02-starting-script).
+command in
+[m02-01-responsibilities-and-interfaces.md](m02-01-responsibilities-and-interfaces.md#reading-the-file-operations).
 
 Submit your saved validator for review. Dedicated automated tests will follow
 discussion of the implementation and exception-test syntax.

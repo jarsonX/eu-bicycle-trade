@@ -97,9 +97,12 @@ or acceptance that was never established.
 
 Before saving, remove resolved diagnostics, superseded next steps, transcript
 retellings, repeated policy, command/output dumps, routine maintenance checks,
-and catalogs of every lecture or task. Commands belong in
-[COMMANDS.md](../project-materials/COMMANDS.md) and the workspace's `SETUP.md`;
-detailed learner assessments belong in exercise feedback.
+and catalogs of every lecture or task. Generic command syntax belongs in
+[COMMANDS.md](../project-materials/COMMANDS.md); concrete exercise commands belong
+in task documents, and environment setup instructions in the workspace's
+`SETUP.md`, within the scope defined in
+[AGENTS.md](../AGENTS.md#repository-layout). Detailed learner assessments belong
+in exercise feedback.
 Link existing detail rather than copying it. Do not create archives or parallel
 progress logs merely to move the same bulk elsewhere. If the file exceeds its
 limits, condense completed-unit history and duplicated context first; retain

@@ -1,7 +1,7 @@
 # Development Setup
 
 Recreate this workspace's local Python environment after cloning or downloading
-the repository on another Windows computer, then run the example and tests.
+the repository on another Windows computer.
 This procedure does not require another workspace's environment or setup notes.
 
 ## Table Of Contents
@@ -11,7 +11,6 @@ This procedure does not require another workspace's environment or setup notes.
 - [Setup](#setup)
 - [Verify Installation](#verify-installation)
 - [Visual Studio Code](#visual-studio-code)
-- [Usage](#usage)
 
 ## Prerequisites
 
@@ -53,7 +52,7 @@ Source: [Python on Windows](https://docs.python.org/3/using/windows.html).
 
 ## Setup
 
-From the repository root, navigate to the exercise directory.
+From the repository root, navigate to this workspace.
 
 PowerShell:
 
@@ -92,12 +91,11 @@ Using the environment's executable directly works in PowerShell and CMD without
 activation. Keep source files and tests outside `.venv`.
 Only this workspace's environment is the target of the pip commands. Installing
 requirements also installs notebook support; no global package installation or
-copy of another environment is needed. `.venv-repro` is an optional additional
-M01 reproduction check and is not required for normal work on a new computer.
+copy of another environment is needed.
 
 ## Verify Installation
 
-Run from the exercise directory:
+Run from this workspace directory:
 
 ```console
 .\.venv\Scripts\python.exe -c "import sys; print(sys.executable)"
@@ -143,8 +141,7 @@ The pip path must be inside this workspace's `.venv`; `pip check` should report
 
 Compare package names and versions with [requirements-dev.txt](requirements-dev.txt),
 ignoring comments and ordering. pip itself is omitted from freeze by default.
-Keep the recorded pins when diagnosing differences; a successful installation
-does not replace the example/test checks below.
+Keep the recorded pins when diagnosing differences.
 
 ## Visual Studio Code
 
@@ -168,40 +165,6 @@ print(sys.executable)
 ```
 
 Expect a path ending in `m01-reservations\.venv\Scripts\python.exe`. Terminal
-interpreter selection and notebook kernel selection are separate. No saved
-notebook is required to run this workspace's Python script and tests.
+interpreter selection and notebook kernel selection are separate.
 
 Source: [VS Code kernel management](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management).
-
-## Usage
-
-Run all commands below from `project-materials/exercises/workspaces/m01-reservations/`.
-They use the environment's interpreter directly and do not require activation.
-
-### Run The Example
-
-```console
-.\.venv\Scripts\python.exe reservations.py
-```
-
-The example in [reservations.py](reservations.py) prints the total booked
-minutes for room `B` in the bundled sample data:
-
-```text
-50
-```
-
-### Run The Tests
-
-```console
-.\.venv\Scripts\python.exe -m pytest
-```
-
-The defaults in [pytest.ini](pytest.ini) search for tests from the exercise
-directory and enable compact output. No test-file argument or `-q` is needed.
-
-Expected summary: `3 passed`. The tests in
-[test_reservations.py](test_reservations.py) cover summing the selected room's
-reservations while excluding another room, an absent room, and an empty list.
-Elapsed time can vary. A result reporting zero collected tests does not verify
-these cases.

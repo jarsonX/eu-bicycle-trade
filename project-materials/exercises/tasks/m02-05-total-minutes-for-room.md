@@ -69,8 +69,8 @@ From the M02 workspace in Windows PowerShell or CMD, run:
 
 With the existing four validation tests and the three new calculation tests,
 expect `7 passed`. Extra tests may increase the count. The command may create
-local Python/pytest caches. It is also recorded in
-[COMMANDS.md](../../COMMANDS.md#run-the-m02-validation-and-calculation-tests).
+local Python/pytest caches. Generic test-command syntax is explained in
+[COMMANDS.md](../../COMMANDS.md#tests).
 
 Submit the saved implementation and tests with the terminal summary. Acceptance
 requires the agreed calculation behavior, preserved inputs, annotated functions,

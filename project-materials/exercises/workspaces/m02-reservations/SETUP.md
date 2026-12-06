@@ -1,9 +1,8 @@
 # Development Setup
 
 Recreate this workspace's local Python environment after cloning or downloading
-the repository on another Windows computer, then run the current script and use
-the development notebook. This procedure does not require another workspace's
-environment or setup notes.
+the repository on another Windows computer.
+This procedure does not require another workspace's environment or setup notes.
 
 ## Table Of Contents
 
@@ -12,7 +11,6 @@ environment or setup notes.
 - [Setup](#setup)
 - [Verify Installation](#verify-installation)
 - [Visual Studio Code](#visual-studio-code)
-- [Usage](#usage)
 
 ## Prerequisites
 
@@ -22,7 +20,7 @@ environment or setup notes.
 - Internet access to install Python and download packages.
 - Python 3.15.2, installed as described below.
 - Optional: Visual Studio Code with the Microsoft Python extension; add the
-  Microsoft Jupyter extension to work in `dev.ipynb`.
+  Microsoft Jupyter extension for notebook work.
 
 Package versions are pinned in [requirements-dev.txt](requirements-dev.txt).
 Python and pip versions are recorded separately. Create an independent `.venv`
@@ -92,7 +90,7 @@ All commands above run from `project-materials/exercises/workspaces/m02-reservat
 The explicit interpreter path works without activation. Only this workspace's
 environment is the target of the pip commands. The requirements include pytest
 and notebook support; no global package installation or copy of another
-environment is needed. Keep source files, JSON input, and notebooks outside `.venv`.
+environment is needed. Keep source files and notebooks outside `.venv`.
 
 ## Verify Installation
 
@@ -142,8 +140,7 @@ The pip path must be inside this workspace's `.venv`; `pip check` should report
 
 Compare package names and versions with [requirements-dev.txt](requirements-dev.txt),
 ignoring comments and ordering. pip itself is omitted from freeze by default.
-Keep the recorded pins when diagnosing differences; a successful installation
-does not replace the script and notebook checks below.
+Keep the recorded pins when diagnosing differences.
 
 ## Visual Studio Code
 
@@ -155,10 +152,11 @@ the executable relative to this clone's root:
 project-materials\exercises\workspaces\m02-reservations\.venv\Scripts\python.exe
 ```
 
-Open [dev.ipynb](dev.ipynb), choose **Select Kernel** → **Select Another Kernel...**
-(if shown) → **Python Environments** → this M02 environment. If it is missing,
-select its interpreter path explicitly, run **Developer: Reload Window**, and
-reopen the kernel picker. Run this cell to verify the notebook's interpreter:
+For notebook work, open your notebook and choose **Select Kernel** → **Select
+Another Kernel...** (if shown) → **Python Environments** → this M02 environment.
+If it is missing, select its interpreter path explicitly, run **Developer:
+Reload Window**, and reopen the kernel picker. Verify the notebook's interpreter
+by running this cell:
 
 ```python
 import sys
@@ -170,49 +168,3 @@ kernel name alone does not establish interpreter selection on a new computer.
 Terminal interpreter selection and notebook kernel selection are separate.
 
 Source: [VS Code kernel management](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management).
-
-## Usage
-
-Run terminal commands from `project-materials/exercises/workspaces/m02-reservations/`.
-
-### Run The Current Script
-
-```console
-.\.venv\Scripts\python.exe mixed_reservations.py
-```
-
-[mixed_reservations.py](mixed_reservations.py) reads the adjacent
-[reservations.json](reservations.json), validates the complete list, and prints
-the four reservation dictionaries for the currently supplied valid input. It
-does not yet calculate or print a room total. If the input violates a validation
-rule, the script prints the caught `ValueError` message instead. Its current
-error-handling code can exit with status 0 even after printing a validation
-failure; inspect the output as well as the process exit status.
-
-### Run Validation Tests
-
-[test_validation.py](test_validation.py) contains four validator exception tests.
-Run:
-
-```console
-.\.venv\Scripts\python.exe -m pytest -q test_validation.py
-```
-
-Expect four collected and passing tests. Pytest startup under Verify Installation
-checks tool availability, not passing exercise tests. Do not interpret zero
-collected tests as successful verification of the validator.
-
-### Run Validation And Calculation Tests When Available
-
-Create `test_calculation.py` and implement the calculation following
-[m02-05-total-minutes-for-room.md](../../tasks/m02-05-total-minutes-for-room.md).
-The calculation tests are not supplied with the task. Once created, run:
-
-```console
-.\.venv\Scripts\python.exe -m pytest -q test_validation.py test_calculation.py
-```
-
-Expect `7 passed` with the four validation tests and three assigned calculation
-tests; additional tests may increase the count. These commands may create local
-Python/pytest caches. Actual verification evidence is recorded in
-[PROGRESS.md](../../../PROGRESS.md).

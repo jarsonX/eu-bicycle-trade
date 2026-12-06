@@ -89,7 +89,7 @@ From `project-materials/exercises/workspaces/m01-reservations/`, run:
 ```
 
 The shared command explanation is in
-[COMMANDS.md](../../COMMANDS.md#run-the-reservation-tests).
+[COMMANDS.md](../../COMMANDS.md#tests).
 Pytest discovers and calls the test functions: do not add manual calls such as
 `test_example()` at module scope or print a test's `None` return. With `-q`,
 `.` indicates a passed test and `F` a failed test; read the summary for counts

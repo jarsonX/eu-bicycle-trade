@@ -61,7 +61,7 @@ meaning of the tracked-document change in one sentence.
 The commands are inspections; staging, committing, pushing, and deletion are
 not part of this task.
 
-The shared command reference is [COMMANDS.md](../../COMMANDS.md#review-workspace-files-and-a-tracked-patch).
+The shared command reference is [COMMANDS.md](../../COMMANDS.md#git-inspection).
 
 Proceed only after the learner's file selection, notebook role, and patch
 interpretation have been discussed. Command output alone does not complete

@@ -29,7 +29,7 @@ Install the same pytest version already used in M01, then inspect its version.
 Run these separately from the M02 workspace in PowerShell or CMD. Installation
 changes this environment and may download packages. Expect `pytest 9.2.0` from
 the version command. Reusable commands are maintained in
-[COMMANDS.md](../../COMMANDS.md#run-the-m02-validation-tests).
+[COMMANDS.md](../../COMMANDS.md#packages-and-test-tools).
 
 ## Expected Exceptions
 
