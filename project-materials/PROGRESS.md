@@ -1,14 +1,17 @@
 # Learning Progress
 
-Updated: 2026-12-03 (Europe/Warsaw).
+Updated: 2026-12-06 (Europe/Warsaw).
 
 ## Current State
 
 - Phase: independent exercises. Active unit: M02 — Engineering Concepts And
   Readiness, started 2026-11-13.
 - Status: m02-04 validator tests accepted, 2026-12-03; m02-05 calculation
-  task assigned, implementation pending. Full local environment recovery remains unverified. M02
-  readiness is not established; M03/main-project work has not started.
+  accepted, 2026-12-06. Active task: m02-06 configuration/orchestration,
+  assigned 2026-12-06; learner implementation and verification pending.
+  Local M02 environment verification
+  confirmed by the learner. M02 readiness is not established;
+  M03/main-project work has not started.
 
 | Unit | Status | Retained acceptance evidence |
 | --- | --- | --- |
@@ -63,32 +66,42 @@ Workspace: `project-materials/exercises/workspaces/m02-reservations/`.
   is accepted: the learner's isolated datasets and exception assertions
   demonstrate the required case selection and expected failure behavior.
   No additional verbal restatement is required for these demonstrated cases.
-- Active task: [m02-05-total-minutes-for-room.md](exercises/tasks/m02-05-total-minutes-for-room.md).
-  Mentor prepared the calculation interface and three test scenarios; learner
-  implementation, chosen inputs/manual expectations, and execution are pending.
-- Later M02 work remains: configuration/orchestration, further
-  positive/integration checks, and learner reasoning or an independently tested
+- Latest accepted task: [m02-05-total-minutes-for-room.md](exercises/tasks/m02-05-total-minutes-for-room.md),
+  2026-12-06.
+  Learner implemented the calculation and three tests in
+  [test_calculation.py](exercises/workspaces/m02-reservations/test_calculation.py)
+  and reported a passing run. After mentor feedback, the learner corrected the
+  parameter name to `requested_room`. Mentor reran the combined suite using M02's
+  `.venv`: `7 passed in 0.03s` (exit 0); a keyword-call probe returned `0` (exit 0).
+  Behavior, annotations, preserved inputs, the interface, and independent test
+  data/expected values are accepted. See
+  [m02-05-calculation-feedback.md](exercises/feedback/m02-05-calculation-feedback.md).
+- Active task: [m02-06-configuration-and-orchestration.md](exercises/tasks/m02-06-configuration-and-orchestration.md).
+  Mentor specified a `RunConfig` TypedDict, main-guard wiring, integer output,
+  and failure propagation, following the accepted design. Learner implementation,
+  four manual script checks, and the regression run are pending.
+- After m02-06, M02 work remains: further positive/integration checks,
+  and learner reasoning or an independently tested
   change before readiness acceptance.
-- Environment recovery is documented independently in M02's
+- Environment verification accepted: on 2026-12-06, the learner confirmed that
+  verification passed and the local M02 `.venv` works. Environment setup no
+  longer blocks continuation. Setup and dependencies are documented in M02's
   [SETUP.md](exercises/workspaces/m02-reservations/SETUP.md) and
   [requirements-dev.txt](exercises/workspaces/m02-reservations/requirements-dev.txt).
   M02's notebook pins and pip 26.2.2 came from synced package-directory metadata;
   pytest 9.2.0 and its dependencies use accepted M01 pins.
-  A fresh M02 installation, dependency compatibility, and notebook/kernel
-  execution on this computer remain unverified. M02 `.venv` pytest execution
-  is now verified for the four validation tests above.
-- Latest runtime check, 2026-12-03: mentor used local Python 3.15.2 independently
+- Historical mentor runtime check, 2026-12-03: local Python 3.15.2 was used independently
   of synced venvs. M01 printed `50`; M02 printed four valid records with IDs
   101–104 from [reservations.json](exercises/workspaces/m02-reservations/reservations.json).
-  M02 does not yet print a room total. Its current caught-error handler can print
+  M02 did not yet print a room total. Its caught-error handler could print
   a validation failure while exiting with status 0.
 
 ## Next Action
 
-1. Learner implements `total_minutes_for_room` and three calculation tests under
-   m02-05, then submits saved code and the combined validation/calculation test
-   summary. Review behavior, independent expected values, and preserved inputs.
-2. Close the pending local-environment verification using M02's SETUP and own
-   requirements: interpreter/pip paths, versions, `pip check`, script output,
-   and notebook kernel selection when used. Recreating environments does not
-   reset M01 acceptance.
+**Current task: m02-06 — Configuration And Orchestration.**
+
+Implement [m02-06-configuration-and-orchestration.md](exercises/tasks/m02-06-configuration-and-orchestration.md)
+in [mixed_reservations.py](exercises/workspaces/m02-reservations/mixed_reservations.py):
+add `RunConfig` and wire configure → load → validate → calculate → print under
+the main guard. Then submit the saved file, the task's four script-run outputs
+and exit codes, and the combined validation/calculation test summary for review.

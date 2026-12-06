@@ -74,6 +74,18 @@ def validate_reservations(
         
         if not reservation["room"].strip():
             raise ValueError(f"Room label needs to clearly identify a room. Please check reservation_id {reservation['reservation_id']}.")
+
+
+def total_minutes_for_room(
+        reservations: list[Reservation],
+        requested_room: str
+) -> int:
+
+    return sum(
+        reservation["duration"]
+        for reservation in reservations
+        if reservation["room"] == requested_room
+    )
     
 # ----------------------------------------------------------------
 # Output
